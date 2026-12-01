@@ -29,9 +29,32 @@ namespace _07_semanticKernel
             Console.WriteLine("Empty line = quit.");
             Console.WriteLine();
 
+            while (true)
+            {
+                Console.Write("You: ");
+                string? input = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    break;
+                }
 
+                history.AddUserMessage(input);
 
-        }
+                try
+                {
+                    ChatMessageContent reply = await chat.GetChatMessageContentAsync(history, exec, kernel);
+                    history.Add(reply);
+                    Console.WriteLine("AI: " + (reply.Content ?? ""));
+                    Console.WriteLine();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                    history.RemoveAt(history.Count - 1);
+                }
+            }// End of while loop
+
+        }// End of method Main
     }// End of class Program
 
     public class OfficePlugin
@@ -43,6 +66,7 @@ namespace _07_semanticKernel
             return DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
         }// End of method GetTime
 
+        [KernelFunction, Description("Add two integers and return the sum.")]
         public int AddNumbers(
             [Description("First number")] int a,
             [Description("Second number")] int b)
