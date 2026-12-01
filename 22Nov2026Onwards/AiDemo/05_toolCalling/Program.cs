@@ -1,6 +1,6 @@
-﻿using Microsoft.Extensions.AI;
+﻿using System.ComponentModel;
+using Microsoft.Extensions.AI;
 using OllamaSharp;
-using System.ComponentModel;
 namespace _05_toolCalling
 {
     internal class Program
@@ -44,17 +44,20 @@ Then answer in 2 short sentences."));
                     break;
                 }
 
-                history.Add( new ChatMessage(ChatRole.User,input.Trim()));
+                history.Add(new ChatMessage(ChatRole.User, input.Trim()));
                 //Dump("after user", history);
                 try
                 {
-                    ChatResponse response = await client.GetResponseAsync(history, options);
-                    Console.WriteLine("AI: " + response?.Text);
+                    //ChatResponse response = await client.GetResponseAsync(history, options);
+                    //Console.WriteLine("AI: " + response?.Text);
+                    //Console.WriteLine();
+                    //if (response != null)
+                    //    history.AddMessages(response);
+                    //else
+                    //    history.RemoveAt(history.Count - 1);
+                    string answer = await RunToolLoop(client, history, options);
+                    Console.WriteLine("AI: " + answer);
                     Console.WriteLine();
-                    if(response != null)
-                        history.AddMessages(response);
-                    else
-                        history.RemoveAt(history.Count - 1);
                 }
                 catch (Exception ex)
                 {
@@ -65,6 +68,80 @@ Then answer in 2 short sentences."));
 
 
         }// end of Main
+
+        // Interview loop: call model → if it asked for a tool, run C# → send Tool result → call model again.
+        private static async Task<string> RunToolLoop(IChatClient client,
+            List<ChatMessage> history,
+            ChatOptions options)
+        {
+            for (int round = 1; round <= 6; round++)
+            {
+                ChatResponse response = await client.GetResponseAsync(history, options);
+                history.AddMessages(response);
+
+                List<FunctionCallContent> calls = new List<FunctionCallContent>();
+
+                foreach (ChatMessage message in response.Messages)
+                {
+                    foreach (AIContent content in message.Contents)
+                    {
+                        FunctionCallContent? call = content as FunctionCallContent;
+                        if(call != null)
+                        {
+                            calls.Add(call);
+                        }
+                    }// end of foreach content
+                }// end of foreach message
+
+                if (calls.Count == 0)
+                {
+                    Console.WriteLine("  round " + round + ": final text (no tool call)");
+                    Dump("after assistant", history);
+                    return response.Text ?? "";
+                }
+
+                foreach (FunctionCallContent call in calls)
+                {
+                    // Process each function call
+                    Console.WriteLine("  round " + round + ": MODEL ASKED FOR TOOL  " + call.Name + "(" + FormatArgs(call.Arguments) + ")");
+
+                    AIFunction? tool = null;
+                    if (options.Tools != null)
+                    {
+                        foreach (AITool t in options.Tools)
+                        {
+                            AIFunction? fn = t as AIFunction;
+                            if (fn != null && fn.Name.Equals(call.Name , StringComparison.OrdinalIgnoreCase))
+                            {
+                                tool = fn;
+                                break;
+                            }
+                        }
+                    }
+                    string result;
+                    if (tool == null)
+                    {
+                        result = "Unknown tool '" + call.Name + "'.";
+                    }
+                    else
+                    {
+                        object? raw = await tool.InvokeAsync(
+                            new AIFunctionArguments( call.Arguments ?? new Dictionary<string, object?>()));
+
+                        result = raw != null ? raw.ToString() ?? "" : "";
+                    }
+                    Console.WriteLine("  round " + round + ": C# RETURNED  " + result);
+
+                    history.Add(new ChatMessage(
+                      Microsoft.Extensions.AI.ChatRole.Tool,
+                      new AIContent[] { new FunctionResultContent(call.CallId, result) }));
+                }
+
+                Dump("after tool results", history);
+
+            }// end of for over rounds
+            return "(stopped after max tool rounds)";
+        }
 
         [Description("Retrieves the current local date and time.")]
         private static int GetTime(string input)
@@ -99,7 +176,7 @@ Then answer in 2 short sentences."));
             return "Full-time employees get 18 vacation days per year. Unused days do not roll over.";
         }// end of LookupPolicy
 
-        private static string FormatArgs(IDictionary<string,object?>? args)
+        private static string FormatArgs(IDictionary<string, object?>? args)
         {
             if (args == null || args.Count == 0)
             {
@@ -107,11 +184,11 @@ Then answer in 2 short sentences."));
             }
 
             List<string> parts = new List<string>();
-            foreach (KeyValuePair<string,object?> kv in args)
+            foreach (KeyValuePair<string, object?> kv in args)
             {
                 parts.Add(kv.Key + "=" + kv.Value);
             }
-            return string.Join(", ",parts);
+            return string.Join(", ", parts);
         }// end of FormatArgs
 
 
