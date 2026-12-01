@@ -4,4 +4,5 @@
   <Project Path="02_LocalLLMWithLoop/02_LocalLLMWithLoop.csproj" />
   <Project Path="03_localRagMemory/03_localRagMemory.csproj" />
   <Project Path="04_qdrantRag/04_qdrantRag.csproj" />
+  <Project Path="05_toolCalling/05_toolCalling.csproj" />
 </Solution>
