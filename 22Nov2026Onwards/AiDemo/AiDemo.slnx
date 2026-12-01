@@ -5,4 +5,5 @@
   <Project Path="03_localRagMemory/03_localRagMemory.csproj" />
   <Project Path="04_qdrantRag/04_qdrantRag.csproj" />
   <Project Path="05_toolCalling/05_toolCalling.csproj" />
+  <Project Path="06_toolCallingAuto/06_toolCallingAuto.csproj" />
 </Solution>
