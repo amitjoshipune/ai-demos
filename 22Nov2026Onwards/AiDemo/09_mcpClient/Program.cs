@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Options;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 using OllamaSharp;
@@ -70,11 +71,55 @@ namespace _09_mcpClient
             Console.WriteLine();
             Console.WriteLine("Now llama3.2 in THIS client, tools from MCP. Empty line = quit.");
             Console.WriteLine();
+
+            IChatClient ollama = new OllamaApiClient(new Uri(OllamaUrl), ChatModel);
+            IChatClient chat = ollama.AsBuilder().UseFunctionInvocation().Build();
+
+            ChatOptions options = new ChatOptions();
+            options.Temperature = 0.1f;
+            options.Tools = new List<AITool>();
+
+            foreach (McpClientTool t in tools)
+            {
+                options.Tools.Add(t);
+            }
+            List<ChatMessage> history = new List<ChatMessage>();
+            history.Add(new ChatMessage
+            (
+                 ChatRole.System,
+                "You help employees. Use tools for time, math, and Contoso policy. Then answer in 2 short sentences."
+            ));
+
+            while(true)
+            {
+                Console.Write("You: ");
+                string? input = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    break;
+                }
+
+                history.Add(new ChatMessage(ChatRole.User, input));
+
+                try
+                {
+                    ChatResponse response = await chat.GetResponseAsync(history, options);
+                    history.AddMessages(response);
+                    Console.WriteLine("AI: " + (response.Text ?? ""));
+                    Console.WriteLine();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Error: " + ex.Message);
+                    history.RemoveAt(history.Count - 1);
+                }
+            }
+
         }// end of Main
 
         private static string TextOf(CallToolResult result)
         {
-            List<string> bits = new List<string>(); 
+            List<string> bits = new List<string>();
             foreach (ContentBlock block in result.Content)
             {
                 TextContentBlock? text = block as TextContentBlock;
