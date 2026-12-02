@@ -8,4 +8,5 @@
   <Project Path="06_toolCallingAuto/06_toolCallingAuto.csproj" />
   <Project Path="07_semanticKernel/07_semanticKernel.csproj" />
   <Project Path="08_mcpServer/08_mcpServer.csproj" />
+  <Project Path="09_mcpClient/09_mcpClient.csproj" />
 </Solution>
