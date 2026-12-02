@@ -36,14 +36,67 @@ namespace _09_mcpClient
                     Arguments = new[] { "run", "--project", serverCsproj }
                 }
                 ));
-             IList<McpClientTool> tools = await mcp.ListToolsAsync();
+            IList<McpClientTool> tools = await mcp.ListToolsAsync();
             Console.WriteLine("Tools the server advertised:");
 
-            foreach(McpClientTool t in tools)
+            foreach (McpClientTool t in tools)
             {
                 Console.WriteLine("  " + t.Name + " — " + t.Description);
             }
 
+
+            string addName = NameOf(tools, "add");
+            string policyName = NameOf(tools, "policy");
+
+
+            CallToolResult add = await mcp.CallToolAsync(addName,
+                new Dictionary<string, object?>
+                {
+                    ["a"] = 19,
+                    ["b"] = 23
+                }
+                );
+
+            CallToolResult expense = await mcp.CallToolAsync(policyName,
+                new Dictionary<string, object?>
+                {
+                    ["topic"] = "expense"
+                }
+                );
+            Console.WriteLine();
+            Console.WriteLine("Direct MCP calls (no LLM):");
+            Console.WriteLine("  " + addName + "(19,23) => " + TextOf(add));
+            Console.WriteLine("  " + policyName + "(expense) => " + TextOf(expense));
+            Console.WriteLine();
+            Console.WriteLine("Now llama3.2 in THIS client, tools from MCP. Empty line = quit.");
+            Console.WriteLine();
         }// end of Main
+
+        private static string TextOf(CallToolResult result)
+        {
+            List<string> bits = new List<string>(); 
+            foreach (ContentBlock block in result.Content)
+            {
+                TextContentBlock? text = block as TextContentBlock;
+                if (text != null)
+                {
+                    bits.Add(text.Text);
+                }
+            }
+
+            return string.Join(" ", bits);
+        }// end of TextOf
+
+        private static string NameOf(IList<McpClientTool> tools, string fragment)
+        {
+            foreach (McpClientTool t in tools)
+            {
+                if (t.Name.Contains(fragment, StringComparison.OrdinalIgnoreCase))
+                {
+                    return t.Name;
+                }
+            }
+            throw new InvalidOperationException("No tool name contains '" + fragment + "'.");
+        }// end of NameOf
     }// end of class Program
 }// End of namespace _09_mcpClient
