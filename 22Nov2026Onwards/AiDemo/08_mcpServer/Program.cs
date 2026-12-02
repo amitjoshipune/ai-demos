@@ -10,7 +10,11 @@ namespace _08_mcpServer
     {
         private static async Task Main(string[] args)
         {
+            HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
+            builder.Logging.AddConsole(o=>o.LogToStandardErrorThreshold = LogLevel.Trace);
+            builder.Services.AddMcpServer().WithStdioServerTransport().WithToolsFromAssembly();
 
+            await builder.Build().RunAsync();
         }
     }
     [McpServerToolType]
