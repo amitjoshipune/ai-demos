@@ -86,9 +86,11 @@ namespace _07_semanticKernel
                 return "Engineers get a Dell laptop. Report a lost device to IT within 4 hours.";
             }
 
-            if (key.Contains("expense") || key.Contains("receipt"))
+            if (key.Contains("expense") || key.Contains("receipt") || key.Contains("meal"))
             {
-                return "Meals under 25 USD need no receipt. Flights need manager approval before booking.";
+                return "RULE: If meal amount is less than 25 USD, no receipt. "
+                    + "If meal amount is 25 USD or more, a receipt is required. "
+                    + "Flights need manager approval before booking.";
             }
 
             return "Full-time employees get 18 vacation days per year. Unused days do not roll over.";
