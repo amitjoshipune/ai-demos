@@ -10,4 +10,5 @@
   <Project Path="08_mcpServer/08_mcpServer.csproj" />
   <Project Path="09_mcpClient/09_mcpClient.csproj" />
   <Project Path="10_chatWebApi/10_chatWebApi.csproj" />
+  <Project Path="11_simpleAgent/11_simpleAgent.csproj" />
 </Solution>
