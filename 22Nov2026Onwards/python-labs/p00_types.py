@@ -13,3 +13,14 @@ print("years: ", years, type(years))
 print("ctc_lakh: ",ctc_lakh,type(ctc_lakh))
 print("immediet: ", immediet, type(immediet))
 print("missng: ", missing, type(missing))
+
+# f-string  ~ $"Hello {name}"
+print(f"Hello {name}, {years} years in IT")
+
+# Python has no compile-time type lock unless you add hints (p24).
+# This is legal. In C# it would not compile:
+# years = "nineteen"
+
+if __name__ == "__main__":
+    # ~ if this file is the entry point (not imported)
+    print("entry: this file was run directly")
