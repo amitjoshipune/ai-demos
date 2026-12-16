@@ -17,5 +17,5 @@ try
 catch (Exception ex)
 {
     Console.WriteLine(ex.Message);
-    Console.WriteLine("Need Ollama? Run 00-check, or rehearse with --provider fake");
+    Console.WriteLine("Need Ollama? Run 00-check, or use --provider fake");
 }

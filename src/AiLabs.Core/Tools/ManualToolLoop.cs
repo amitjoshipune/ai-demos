@@ -3,7 +3,7 @@ using Microsoft.Extensions.AI;
 namespace AiLabs.Tools;
 
 /// <summary>
-/// The interview version of tool calling, written out as a loop.
+/// Tool calling written out as a loop.
 /// Production code can instead wrap the client with <c>UseFunctionInvocation()</c>
 /// (see <see cref="Chat.ChatFactory.CreateWithTools"/>) — same steps, less typing.
 /// </summary>

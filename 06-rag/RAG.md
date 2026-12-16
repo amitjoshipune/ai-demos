@@ -45,7 +45,7 @@ Qdrant: `docker run -p 6333:6333 qdrant/qdrant`
 Postgres: set `RAG_CONNECTION` to your Docker string (do not commit the password).
 The lab tries `CREATE EXTENSION vector`. If that image is plain Postgres (no pgvector), it stores BYTEA and scores cosine in C#.
 
-SQL Server 2019 (`LocalDell`): `--store sqlserver` with `RAG_CONNECTION`. Vectors are VARBINARY + cosine in C#. You do not need SQL Server 2025 VECTOR type.
+SQL Server 2019: `--store sqlserver` with `RAG_CONNECTION`. Vectors are VARBINARY + cosine in C#. You do not need SQL Server 2025 VECTOR type.
 
 ## Commands (offline `llama3.2` + `nomic-embed-text`)
 

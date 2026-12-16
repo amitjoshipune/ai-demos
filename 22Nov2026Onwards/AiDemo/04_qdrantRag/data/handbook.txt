@@ -34,7 +34,7 @@ Contoso bereavement: 5 paid days for immediate family. 1 paid day for extended f
 
 Contoso public holidays: Contoso observes India national holidays plus Maharashtra state holidays for the Pune office.
 
-Contoso Pune office: the Pune office is at Magarpatta, Tower B, floors 6 and 7. Reception opens at 8:30.
+Contoso Pune office: the Pune office is at Hinjawadi, Tower B, floors 6 and 7. Reception opens at 8:30.
 
 Contoso parking: basement parking is first-come. Two-wheelers use B1. Cars use B2. Overnight parking needs security sign-off.
 
@@ -112,7 +112,7 @@ Contoso vendors: new vendors need a security questionnaire. Payment terms defaul
 
 Contoso procurement: laptops only from the IT catalogue. Software over 500 USD needs a PO. Shadow IT is a policy violation.
 
-Contoso meeting rooms: Magarpatta rooms book in Outlook. Room Himalaya holds 12. Room Sahyadri holds 4. Food only in cafeteria.
+Contoso meeting rooms: Hinjawadi rooms book in Outlook. Room Himalaya holds 12. Room Sahyadri holds 4. Food only in cafeteria.
 
 Contoso cafeteria: lunch is 80 INR with badge. Dinner after 19:30 is 100 INR. Guests pay at the counter, not on an employee badge.
 
@@ -188,7 +188,7 @@ Contoso onboarding: day 1 is laptop, badge, and handbook quiz. Day 3 is repo acc
 
 Contoso offboarding: laptop and badge return on last day. GitHub and Slack revoked at 17:00. HR exit interview is optional but recorded if you attend.
 
-Contoso emergency: Pune office assembly point is the Magarpatta lawn near Tower A. Fire wardens wear yellow caps. Do not use lifts.
+Contoso emergency: Pune office assembly point is the Hinjawadi lawn near Tower A. Fire wardens wear yellow caps. Do not use lifts.
 
 Contoso first aid: first aid kits are on floors 6 and 7 near the pantry. AED is at reception. Trained first-aiders are listed on the intranet.
 
@@ -218,9 +218,9 @@ Contoso night shift: US-overlap shift is 13:30 to 22:00 IST. Night differential 
 
 Contoso cab: late cab vendor is listed on the intranet. Share the PIN with reception. Do not share the PIN in public Slack.
 
-Contoso weather: red alert rain in Pune means WFH for the day. HR posts by 7:30 IST. Use the Magarpatta shuttle only if HR says campus is open.
+Contoso weather: red alert rain in Pune means WFH for the day. HR posts by 7:30 IST. Use the Hinjawadi shuttle only if HR says campus is open.
 
-Contoso shuttle: Magarpatta shuttle from Hadapsar and Kharadi at 8:40 and 9:10. Return 18:15 and 19:00. Badge required.
+Contoso shuttle: Hinjawadi shuttle from Hadapsar and Kharadi at 8:40 and 9:10. Return 18:15 and 19:00. Badge required.
 
 Contoso lost property: reception holds lost items 14 days. After that, unclaimed items go to the charity box.
 
