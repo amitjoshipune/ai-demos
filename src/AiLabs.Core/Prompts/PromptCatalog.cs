@@ -1,6 +1,6 @@
 namespace AiLabs.Prompts;
 
-/// <summary>Four prompt patterns you should be able to explain in an interview.</summary>
+/// <summary>Four prompt patterns used in the labs.</summary>
 public static class PromptCatalog
 {
     public const string Chat = "chat";

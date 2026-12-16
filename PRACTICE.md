@@ -1,6 +1,6 @@
-# C# AI practice (job track)
+# C# AI practice
 
-Do the labs in order. Each row is one sitting: read the **Learn** column, run the **Code**, then say the **Rehearse** line out loud like an interview.
+Do the labs in order. Each row is one sitting: read the **Learn** column, run the **Code**, then say the **One line** so the idea sticks.
 
 You already have **01** and **02**. This branch adds **00** and **03–10**.
 
@@ -30,7 +30,7 @@ You already have **01** and **02**. This branch adds **00** and **03–10**.
 
 ## Order
 
-| # | Lab | Learn (one idea) | Code | Rehearse (say this) | SK? | MCP? |
+| # | Lab | Learn (one idea) | Code | One line | SK? | MCP? |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | `00-check` | Ollama is a server; models are files it loads | `dotnet run --project 00-check/CheckOllama` | “I list tags on :11434 and check `llama3.2` vs `nomic-embed-text`.” | no | no |
 | 1 | `01-local-chat` | System / user / assistant messages; history | already in repo | “The model has no memory; we resend the list.” | no | no |
@@ -46,7 +46,7 @@ You already have **01** and **02**. This branch adds **00** and **03–10**.
 
 Classic ML (`04-linearRegression`) is optional and is **not** GenAI.
 
-## Run on your Dell (Windows)
+## Run on Windows
 
 ```bat
 dotnet test tests/AiLabs.Tests/AiLabs.Tests.csproj

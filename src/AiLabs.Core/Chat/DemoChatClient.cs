@@ -4,7 +4,7 @@ using Microsoft.Extensions.AI;
 namespace AiLabs.Chat;
 
 /// <summary>
-/// Offline stand-in for a chat model. Use <c>--provider fake</c> to rehearse
+/// Offline stand-in for a chat model. Use <c>--provider fake</c> to run without a model.
 /// tool calling, RAG, and agents without Ollama. It is not an LLM.
 /// </summary>
 public sealed class DemoChatClient : IChatClient
